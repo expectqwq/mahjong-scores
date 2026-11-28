@@ -1,5 +1,5 @@
 {
-  "exportDate": "2026/11/23 04:10:20",
+  "exportDate": "2026/11/28 22:38:48",
   "records": [
     {
       "date": "2025/10/18 00:41:28",
@@ -2333,6 +2333,66 @@
           "finalScore": -43.2
         }
       ]
+    },
+    {
+      "type": "game",
+      "date": "2026/11/28 22:38:48",
+      "players": [
+        {
+          "name": "lyx",
+          "points": 58100,
+          "rank": 0,
+          "finalScore": 63.1
+        },
+        {
+          "name": "gy",
+          "points": 27100,
+          "rank": 1,
+          "finalScore": 12.1
+        },
+        {
+          "name": "wzl",
+          "points": 9300,
+          "rank": 2,
+          "finalScore": -25.7
+        },
+        {
+          "name": "lsh",
+          "points": 5500,
+          "rank": 3,
+          "finalScore": -49.5
+        }
+      ]
+    },
+    {
+      "type": "game",
+      "date": "2026/11/28 22:38:48",
+      "players": [
+        {
+          "name": "wzl",
+          "points": 37600,
+          "rank": 0,
+          "finalScore": 42.6
+        },
+        {
+          "name": "gy",
+          "points": 28800,
+          "rank": 1,
+          "finalScore": 13.8
+        },
+        {
+          "name": "ydy",
+          "points": 21500,
+          "rank": 2,
+          "finalScore": -13.5
+        },
+        {
+          "name": "lyx",
+          "points": 12100,
+          "rank": 3,
+          "finalScore": -42.9
+        }
+      ]
     }
   ],
   "statistics": {
@@ -2347,24 +2407,24 @@
       "games": 53
     },
     "wzl": {
-      "totalScore": 618.7,
+      "totalScore": 635.6,
       "ranks": [
+        24,
         23,
-        23,
-        11,
+        12,
         8
       ],
-      "games": 65
+      "games": 67
     },
     "gy": {
-      "totalScore": -77,
+      "totalScore": -51.1,
       "ranks": [
         0,
-        0,
+        2,
         7,
         1
       ],
-      "games": 8
+      "games": 10
     },
     "wkj": {
       "totalScore": 70,
@@ -2387,14 +2447,14 @@
       "games": 43
     },
     "lsh": {
-      "totalScore": -306.5,
+      "totalScore": -356,
       "ranks": [
         2,
         1,
         2,
-        10
+        11
       ],
-      "games": 15
+      "games": 16
     },
     "sgc": {
       "totalScore": -251.3,
@@ -2417,14 +2477,14 @@
       "games": 16
     },
     "ydy": {
-      "totalScore": 134.2,
+      "totalScore": 120.7,
       "ranks": [
         2,
         9,
-        3,
+        4,
         0
       ],
-      "games": 14
+      "games": 15
     },
     "ywk": {
       "totalScore": -68.5,
@@ -2527,14 +2587,14 @@
       "games": 1
     },
     "lyx": {
-      "totalScore": 68.3,
+      "totalScore": 88.5,
       "ranks": [
-        4,
+        5,
         7,
         3,
-        5
+        6
       ],
-      "games": 19
+      "games": 21
     },
     "hzx": {
       "totalScore": -6.9,
