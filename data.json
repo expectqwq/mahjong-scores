@@ -1,5 +1,5 @@
 {
-  "exportDate": "2026/11/28 22:38:48",
+  "exportDate": "2026/11/30 03:07:34",
   "records": [
     {
       "date": "2025/10/18 00:41:28",
@@ -2393,28 +2393,88 @@
           "finalScore": -42.9
         }
       ]
+    },
+    {
+      "type": "game",
+      "date": "2026/11/30 03:07:34",
+      "players": [
+        {
+          "name": "qzy",
+          "points": 68900,
+          "rank": 0,
+          "finalScore": 73.9
+        },
+        {
+          "name": "lyx",
+          "points": 23700,
+          "rank": 1,
+          "finalScore": 8.7
+        },
+        {
+          "name": "ztq",
+          "points": 9300,
+          "rank": 2,
+          "finalScore": -25.7
+        },
+        {
+          "name": "wzl",
+          "points": -1900,
+          "rank": 3,
+          "finalScore": -56.9
+        }
+      ]
+    },
+    {
+      "type": "game",
+      "date": "2026/11/30 03:07:34",
+      "players": [
+        {
+          "name": "wzl",
+          "points": 56400,
+          "rank": 0,
+          "finalScore": 61.4
+        },
+        {
+          "name": "ztq",
+          "points": 20400,
+          "rank": 1,
+          "finalScore": 5.4
+        },
+        {
+          "name": "qzy",
+          "points": 13400,
+          "rank": 2,
+          "finalScore": -21.6
+        },
+        {
+          "name": "lyx",
+          "points": 9800,
+          "rank": 3,
+          "finalScore": -45.2
+        }
+      ]
     }
   ],
   "statistics": {
     "ztq": {
-      "totalScore": -126.3,
+      "totalScore": -146.6,
       "ranks": [
         13,
-        8,
-        21,
+        9,
+        22,
         11
       ],
-      "games": 53
+      "games": 55
     },
     "wzl": {
-      "totalScore": 635.6,
+      "totalScore": 640.1,
       "ranks": [
-        24,
+        25,
         23,
         12,
-        8
+        9
       ],
-      "games": 67
+      "games": 69
     },
     "gy": {
       "totalScore": -51.1,
@@ -2437,14 +2497,14 @@
       "games": 10
     },
     "qzy": {
-      "totalScore": 211.5,
+      "totalScore": 263.8,
       "ranks": [
-        17,
+        18,
         6,
-        11,
+        12,
         9
       ],
-      "games": 43
+      "games": 45
     },
     "lsh": {
       "totalScore": -356,
@@ -2587,14 +2647,14 @@
       "games": 1
     },
     "lyx": {
-      "totalScore": 88.5,
+      "totalScore": 52,
       "ranks": [
         5,
-        7,
+        8,
         3,
-        6
+        7
       ],
-      "games": 21
+      "games": 23
     },
     "hzx": {
       "totalScore": -6.9,
