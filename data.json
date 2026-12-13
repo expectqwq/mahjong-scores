@@ -1,5 +1,5 @@
 {
-  "exportDate": "2026/12/13 23:45:42",
+  "exportDate": "2026/12/13 23:47:28",
   "records": [
     {
       "date": "2025/10/18 00:41:28",
@@ -2633,28 +2633,58 @@
           "finalScore": -53.3
         }
       ]
+    },
+    {
+      "type": "game",
+      "date": "2026/12/13 23:47:28",
+      "players": [
+        {
+          "name": "lyx",
+          "points": 42400,
+          "rank": 0,
+          "finalScore": 47.4
+        },
+        {
+          "name": "wkj",
+          "points": 39200,
+          "rank": 1,
+          "finalScore": 24.2
+        },
+        {
+          "name": "ztq",
+          "points": 19200,
+          "rank": 2,
+          "finalScore": -15.8
+        },
+        {
+          "name": "wzl",
+          "points": -800,
+          "rank": 3,
+          "finalScore": -55.8
+        }
+      ]
     }
   ],
   "statistics": {
     "ztq": {
-      "totalScore": -177.3,
+      "totalScore": -193.1,
       "ranks": [
         13,
         9,
-        23,
+        24,
         11
       ],
-      "games": 56
+      "games": 57
     },
     "wzl": {
-      "totalScore": 679.1,
+      "totalScore": 623.3,
       "ranks": [
         26,
         26,
         13,
-        10
+        11
       ],
-      "games": 75
+      "games": 76
     },
     "gy": {
       "totalScore": -51.1,
@@ -2667,14 +2697,14 @@
       "games": 10
     },
     "wkj": {
-      "totalScore": 92.2,
+      "totalScore": 116.4,
       "ranks": [
         2,
-        6,
+        7,
         2,
         1
       ],
-      "games": 11
+      "games": 12
     },
     "qzy": {
       "totalScore": 161.5,
@@ -2827,14 +2857,14 @@
       "games": 1
     },
     "lyx": {
-      "totalScore": 90.6,
+      "totalScore": 138,
       "ranks": [
-        7,
+        8,
         9,
         5,
         8
       ],
-      "games": 29
+      "games": 30
     },
     "hzx": {
       "totalScore": -6.9,
