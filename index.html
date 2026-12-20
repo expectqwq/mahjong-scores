@@ -187,7 +187,7 @@
 
         .table-scroll { overflow-x: auto; padding-bottom: 8px; }
         .pair-scroll { max-height: 480px; }
-        #rankingTable { min-width: 640px; }
+        #rankingTable { min-width: 720px; }
         #pairTable { min-width: 420px; }
         #pairTable thead { position: sticky; top: 0; }
         .score-positive { color: #16703a; font-weight: bold; }
@@ -288,6 +288,7 @@
                         <th>排名</th>
                         <th>姓名</th>
                         <th id="rankingScoreLabel">累计积分</th>
+                        <th>R值（天凤 Elo）</th>
                         <th>第1名</th>
                         <th>第2名</th>
                         <th>第3名</th>
@@ -357,6 +358,7 @@
     <script>
         let gameRecords = [];
         let playerStats = Object.create(null);
+        let playerRatings = Object.create(null);
         let pairStats = Object.create(null);
 
         function roundToOneDecimal(num) {
@@ -437,6 +439,40 @@
                 });
             });
             return stats;
+        }
+
+        function calculateTenhouRatings(records) {
+            const ratings = Object.create(null);
+            const games = Object.create(null);
+            const placementPoints = [30, 10, -10, -30];
+
+            records.forEach(record => {
+                if (record.type === 'semesterSwitch') return;
+                record.players.forEach(player => {
+                    if (ratings[player.name] === undefined) {
+                        ratings[player.name] = 1500;
+                        games[player.name] = 0;
+                    }
+                });
+
+                const tableAverage = Math.max(1500, record.players.reduce(
+                    (sum, player) => sum + ratings[player.name], 0
+                ) / record.players.length);
+                const changes = record.players.map(player => {
+                    const factor = Math.max(0.2, 1 - 0.002 * games[player.name]);
+                    const change = factor * (
+                        placementPoints[player.rank] + (tableAverage - ratings[player.name]) / 40
+                    );
+                    return [player.name, Math.ceil((ratings[player.name] + change) * 100) / 100];
+                });
+
+                changes.forEach(([name, rating]) => {
+                    ratings[name] = rating;
+                    games[name]++;
+                });
+            });
+
+            return ratings;
         }
 
         function getSemesters() {
@@ -841,14 +877,15 @@
                 ? `第 ${semester.number} 学期 · ${games} 局 · 只累计本学期对局得分，不含上学期结转积分，不减半。`
                 : `所有学期 · ${games} 局 · 累计积分沿用每次换学期减半的规则，名次和场次统计所有学期。`;
             const dateRange = semester && games ? ` 对局日期：${semester.records[0].date.split(' ')[0]} — ${semester.records[games - 1].date.split(' ')[0]}` : '';
-            document.getElementById('rankingSummary').textContent = summary + dateRange;
+            document.getElementById('rankingSummary').textContent = summary + dateRange +
+                ' R值按本页全部对局使用天凤四人战 Elo 公式重算，首次参赛按 R=1500。';
             document.getElementById('rankingScoreLabel').textContent = semester ? '学期得分' : '累计积分';
             const sortedPlayers = Object.entries(stats)
                 .map(([name, stats]) => ({ name, ...stats }))
                 .sort((a, b) => b.totalScore - a.totalScore);
 
             if (!sortedPlayers.length) {
-                tbody.innerHTML = '<tr><td colspan="8" class="empty-state">该范围暂无比赛记录。</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="9" class="empty-state">该范围暂无比赛记录。</td></tr>';
                 return;
             }
 
@@ -862,6 +899,7 @@
                     <td>${index + 1}</td>
                     <td>${escapeHtml(player.name)}</td>
                     <td>${roundToOneDecimal(player.totalScore).toFixed(1)}</td>
+                    <td>${playerRatings[player.name]?.toFixed(2) ?? '1500.00'}</td>
                     <td>${player.ranks[0]}</td>
                     <td>${player.ranks[1]}</td>
                     <td>${player.ranks[2]}</td>
@@ -1049,6 +1087,7 @@
                 const data = await response.json();
                 gameRecords = normalizeRecords(data.records);
                 playerStats = calculatePlayerStats(gameRecords, true);
+                playerRatings = calculateTenhouRatings(gameRecords);
                 pairStats = calculatePairStats(gameRecords);
                 updateDisplay();
                 const games = gameRecords.filter(record => record.type !== 'semesterSwitch').length;
