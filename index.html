@@ -313,7 +313,7 @@
             </div>
             <p id="playerDetailSummary" class="stats-note" aria-live="polite">暂无选手数据。</p>
             <div id="playerDetailBody" hidden>
-                <p class="stats-note detail-method">表现指标按逐场记录计算，跨学期不减半；累计积分沿用换学期减半规则。素点得失以 25,000 点为起点；场均得分含顺位分及违规扣分。</p>
+                <p class="stats-note detail-method">表现指标按逐场记录计算，跨学期不减半；累计积分沿用换学期减半规则。素点得失以 25,000 点为起点；场均得分含顺位分及违规扣分。天凤 Elo R值及排名按全部对局计算，不受学期筛选影响。</p>
                 <div id="playerMetricCards" class="metric-grid"></div>
                 <div class="rank-distribution">
                     <h3>位次分布</h3>
@@ -766,11 +766,16 @@
             const entries = getPlayerGames(gameRecords, name, semesterValue);
             const metrics = calculatePlayerMetrics(entries);
             const n = metrics.games;
+            const rating = playerRatings[name];
+            const ratingRank = Object.values(playerRatings).filter(value => value > rating).length + 1;
+            const ratingValue = Number.isFinite(rating) ? rating.toFixed(2) : '—';
             const range = n ? ` · ${entries[0].record.date.split(' ')[0]} — ${entries[n - 1].record.date.split(' ')[0]}` : ' · 该选手在此范围暂无对局';
             document.getElementById('playerDetailSummary').textContent = `${name} · ${scope} · 样本 ${n} 场${range}`;
             const rateValue = count => n ? formatRate(count / n) : '—';
             renderMetricCards('playerMetricCards', [
                 ['参赛场次', `${n} 场`],
+                ['天凤 Elo R值', ratingValue],
+                ['天凤 Elo 排名', `第 ${ratingRank} / ${Object.keys(playerRatings).length} 名`],
                 ['一位率', rateValue(metrics.ranks[0])],
                 ['连对率', rateValue(metrics.ranks[0] + metrics.ranks[1])],
                 ['避四率', rateValue(n - metrics.ranks[3])],
