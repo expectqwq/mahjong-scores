@@ -313,7 +313,7 @@
             </div>
             <p id="playerDetailSummary" class="stats-note" aria-live="polite">暂无选手数据。</p>
             <div id="playerDetailBody" hidden>
-                <p class="stats-note detail-method">表现指标按逐场记录计算，跨学期不减半；累计积分沿用换学期减半规则。素点得失以 25,000 点为起点；场均得分含顺位分及违规扣分。天凤 Elo R值及排名按全部对局计算，不受学期筛选影响。</p>
+                <p class="stats-note detail-method">表现指标按逐场记录计算，跨学期不减半；累计积分沿用换学期减半规则。素点得失以 25,000 点为起点；场均得分含顺位分及违规扣分。天凤 Elo R值及排名按全部对局计算，R值显示为四舍五入后的整数，不受学期筛选影响。</p>
                 <div id="playerMetricCards" class="metric-grid"></div>
                 <div class="rank-distribution">
                     <h3>位次分布</h3>
@@ -768,7 +768,7 @@
             const n = metrics.games;
             const rating = playerRatings[name];
             const ratingRank = Object.values(playerRatings).filter(value => value > rating).length + 1;
-            const ratingValue = Number.isFinite(rating) ? rating.toFixed(2) : '—';
+            const ratingValue = Number.isFinite(rating) ? String(Math.round(rating)) : '—';
             const range = n ? ` · ${entries[0].record.date.split(' ')[0]} — ${entries[n - 1].record.date.split(' ')[0]}` : ' · 该选手在此范围暂无对局';
             document.getElementById('playerDetailSummary').textContent = `${name} · ${scope} · 样本 ${n} 场${range}`;
             const rateValue = count => n ? formatRate(count / n) : '—';
@@ -883,7 +883,7 @@
                 : `所有学期 · ${games} 局 · 累计积分沿用每次换学期减半的规则，名次和场次统计所有学期。`;
             const dateRange = semester && games ? ` 对局日期：${semester.records[0].date.split(' ')[0]} — ${semester.records[games - 1].date.split(' ')[0]}` : '';
             document.getElementById('rankingSummary').textContent = summary + dateRange +
-                ' R值按本页全部对局使用天凤四人战 Elo 公式重算，首次参赛按 R=1500。';
+                ' R值按本页全部对局使用天凤四人战 Elo 公式重算，显示时四舍五入到整数，首次参赛按 R=1500。';
             document.getElementById('rankingScoreLabel').textContent = semester ? '学期得分' : '累计积分';
             const sortedPlayers = Object.entries(stats)
                 .map(([name, stats]) => ({ name, ...stats }))
@@ -904,7 +904,7 @@
                     <td>${index + 1}</td>
                     <td>${escapeHtml(player.name)}</td>
                     <td>${roundToOneDecimal(player.totalScore).toFixed(1)}</td>
-                    <td>${playerRatings[player.name]?.toFixed(2) ?? '1500.00'}</td>
+                    <td>${playerRatings[player.name] !== undefined ? Math.round(playerRatings[player.name]) : '1500'}</td>
                     <td>${player.ranks[0]}</td>
                     <td>${player.ranks[1]}</td>
                     <td>${player.ranks[2]}</td>
