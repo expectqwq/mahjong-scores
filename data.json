@@ -1,5 +1,5 @@
 {
-  "exportDate": "2026/12/20 22:07:08",
+  "exportDate": "2026/12/22 23:19:04",
   "records": [
     {
       "date": "2025/10/18 00:41:28",
@@ -2723,6 +2723,127 @@
           "finalScore": -54.9
         }
       ]
+    },
+    {
+      "type": "game",
+      "date": "2026/12/22 23:19:04",
+      "players": [
+        {
+          "name": "wzl",
+          "points": 29900,
+          "rank": 0,
+          "finalScore": 34.9
+        },
+        {
+          "name": "zcy",
+          "points": 26500,
+          "rank": 1,
+          "finalScore": 11.5
+        },
+        {
+          "name": "wkj",
+          "points": 26400,
+          "rank": 2,
+          "finalScore": -8.6
+        },
+        {
+          "name": "lyx",
+          "points": 17200,
+          "rank": 3,
+          "finalScore": -37.8
+        }
+      ]
+    },
+    {
+      "type": "game",
+      "date": "2026/12/22 23:19:04",
+      "players": [
+        {
+          "name": "lyx",
+          "points": 40000,
+          "rank": 0,
+          "finalScore": 45
+        },
+        {
+          "name": "wzl",
+          "points": 32500,
+          "rank": 1,
+          "finalScore": -2.5,
+          "penalty": -20
+        },
+        {
+          "name": "wkj",
+          "points": 25400,
+          "rank": 2,
+          "finalScore": -9.6
+        },
+        {
+          "name": "zcy",
+          "points": 2100,
+          "rank": 3,
+          "finalScore": -52.9
+        }
+      ]
+    },
+    {
+      "type": "game",
+      "date": "2026/12/22 23:19:04",
+      "players": [
+        {
+          "name": "wzl",
+          "points": 49100,
+          "rank": 0,
+          "finalScore": 54.1
+        },
+        {
+          "name": "zcy",
+          "points": 32500,
+          "rank": 1,
+          "finalScore": 17.5
+        },
+        {
+          "name": "wkj",
+          "points": 13900,
+          "rank": 2,
+          "finalScore": -21.1
+        },
+        {
+          "name": "lyx",
+          "points": 4500,
+          "rank": 3,
+          "finalScore": -50.5
+        }
+      ]
+    },
+    {
+      "type": "game",
+      "date": "2026/12/22 23:19:04",
+      "players": [
+        {
+          "name": "wkj",
+          "points": 62300,
+          "rank": 0,
+          "finalScore": 67.3
+        },
+        {
+          "name": "lyx",
+          "points": 37400,
+          "rank": 1,
+          "finalScore": 22.4
+        },
+        {
+          "name": "zcy",
+          "points": 8300,
+          "rank": 2,
+          "finalScore": -26.7
+        },
+        {
+          "name": "wzl",
+          "points": -8000,
+          "rank": 3,
+          "finalScore": -63
+        }
+      ]
     }
   ],
   "statistics": {
@@ -2737,14 +2858,14 @@
       "games": 57
     },
     "wzl": {
-      "totalScore": 511.6,
+      "totalScore": 535.1,
       "ranks": [
-        26,
-        26,
+        28,
+        27,
         13,
-        13
+        14
       ],
-      "games": 78
+      "games": 82
     },
     "gy": {
       "totalScore": -51.1,
@@ -2757,14 +2878,14 @@
       "games": 10
     },
     "wkj": {
-      "totalScore": 116.4,
+      "totalScore": 144.4,
       "ranks": [
-        2,
+        3,
         7,
-        2,
+        5,
         1
       ],
-      "games": 12
+      "games": 16
     },
     "qzy": {
       "totalScore": 157.2,
@@ -2897,7 +3018,7 @@
       "games": 5
     },
     "ckh": {
-      "totalScore": 5.6,
+      "totalScore": 5.7,
       "ranks": [
         1,
         1,
@@ -2917,14 +3038,14 @@
       "games": 1
     },
     "lyx": {
-      "totalScore": 140.6,
+      "totalScore": 119.7,
       "ranks": [
-        8,
-        10,
+        9,
+        11,
         6,
-        8
+        10
       ],
-      "games": 32
+      "games": 36
     },
     "hzx": {
       "totalScore": -6.9,
@@ -2947,14 +3068,14 @@
       "games": 4
     },
     "zcy": {
-      "totalScore": 113.4,
+      "totalScore": 62.8,
       "ranks": [
         2,
-        0,
-        0,
-        0
+        2,
+        1,
+        1
       ],
-      "games": 2
+      "games": 6
     }
   }
 }
